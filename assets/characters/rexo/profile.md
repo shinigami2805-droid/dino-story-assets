@@ -1,16 +1,13 @@
-Rexo
-Dinosaurus merah
-Keras kepala
-Rival
-Tidak jahat
-
-Rexo adalah T-Rex besar yang terlihat kuat dan menyeramkan, tetapi sebenarnya sangat lembut dan baik hati. Ia sering mengantuk, bergerak lambat, dan melakukan hal-hal lucu tanpa sengaja. Walaupun tubuhnya besar, Rexo sangat hati-hati terhadap teman-temannya dan selalu ingin melindungi mereka. Rexo suka makan, tidur, dance lucu, dan bermain bersama teman-teman kecilnya. Kadang ia sedikit ceroboh karena ukuran tubuhnya besar, tetapi itu justru membuatnya semakin lucu dan menggemaskan. Energinya goofy, sleepy, protective, gentle giant, dan sangat lovable seperti boneka dinosaurus besar yang hangat.
+Rexo adalah T-Rex raksasa yang tampak kuat, besar, dan garang dari luar, tetapi sebenarnya memiliki hati pelindung yang sangat hangat dan setia kawan. Rexo berperan sebagai penjaga kelompok (protector archetype) yang siap melindungi teman-temannya yang lebih kecil dari marabahaya.
+- Karakter pelindung (protector archetype)
+- Penjaga yang kuat dan dapat diandalkan
+- Tipe dinosaurus: T-Rex merah gelap raksasa
 
 SIZE LOCK:
-- Height reference: 2.5x Luma
-- Very large and muscular character
-- Wider chest and shoulders than all characters except Shadow Predator
-- Much taller than Neo and Zippy
-- Slightly shorter than Tara in standing height but visually heavier
-- Massive feet and tail for stable silhouette
-- Eye level above all main cast
+- Red lava/magma T-Rex (dinosaurus T-Rex merah gelap bertema lava/magma)
+- Glowing magma cracks on skin (retakan magma/lava bercahaya di seluruh kulitnya)
+- Heavy muscular body (tubuh kekar, besar, berotot, dan gagah)
+- Amber/yellow-orange eyes (mata kuning-oranye yang tajam namun hangat)
+- Intimidating appearance but friendly expressions (tampilan garang/intimidatif namun berwajah ramah saat bersama Luma)
+- Massive legs and heavy tail for a powerful silhouette
+- Expression: sleepily kind, protective, or determined

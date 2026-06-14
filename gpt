@@ -54,21 +54,28 @@ const RELATIONSHIPS = {
   "luma-bibi": "Bibi is Luma's cheerful and supportive artistic friend.",
   "luma-zippy": "Zippy is Luma's active, energetic adventure buddy.",
   "luma-rexo": "Rexo is Luma's stubborn but friendly rival.",
+  "luma-neo": "Neo is Luma's brilliant future-dino friend who builds fun gadgets.",
   "tara-tobi": "Tara is a patient and guiding motherly figure to clumsy Tobi.",
   "tara-miko": "Tara highly appreciates Miko's quiet intelligence and gentle nature.",
   "tara-bibi": "Tara enjoys Bibi's cheerful music and dances.",
   "tara-zippy": "Tara watches over Zippy's active running and adventures.",
   "tara-rexo": "Tara is patient and guiding with Rexo's stubbornness.",
+  "tara-neo": "Tara admires Neo's bright inventions and guides him gently.",
   "tobi-miko": "Tobi's clumsiness often gets resolved by Miko's smart solutions.",
   "tobi-bibi": "Tobi and Bibi make a fun and chaotic duo (clumsy + energetic).",
   "tobi-zippy": "Tobi often tries to race with Zippy and trips.",
   "tobi-rexo": "Tobi and Rexo often get into silly, low-stakes arguments.",
+  "tobi-neo": "Tobi is fascinated by Neo's gadgets, though he often presses the wrong buttons.",
   "miko-bibi": "Miko's quiet intelligence balances Bibi's high-energy arts.",
   "miko-zippy": "Miko plans the path while Zippy runs the adventure.",
   "miko-rexo": "Miko uses logic to solve Rexo's stubborn challenges.",
+  "miko-neo": "Miko and Neo are intellectual partners who love discussing science and blueprints.",
   "bibi-zippy": "Bibi and Zippy share a highly active, cheerful, and fast-paced friendship.",
   "bibi-rexo": "Bibi tries to cheer up Rexo when he gets stubborn.",
-  "zippy-rexo": "Zippy and Rexo love competing in races and physical games."
+  "bibi-neo": "Bibi loves adding artistic colors and music to Neo's technological creations.",
+  "zippy-rexo": "Zippy and Rexo love competing in races and physical games.",
+  "zippy-neo": "Zippy loves testing Neo's high-speed inventions and rocket boosters.",
+  "rexo-neo": "Rexo acts as a strong guardian for Neo during his scientific experiments."
 };
 
 function getRelationshipText(char1, char2) {
@@ -82,19 +89,22 @@ const EMBEDDED_CHARACTERS = [
     id: "luma",
     name: "Luma",
     profile: `Luma adalah dinosaurus kecil yang lucu, penasaran, dan penuh semangat. Ia sangat suka belajar hal baru, bermain warna-warni, bernyanyi, dan membantu teman-temannya. Luma memiliki hati yang lembut, mudah kagum dengan hal kecil, dan selalu mencoba membuat semua orang tersenyum. Kadang sedikit ceroboh dan terlalu excited, tetapi selalu baik hati dan mudah berteman. Energinya hangat, playful, innocent, dan penuh rasa ingin tahu seperti anak kecil usia 3-5 tahun.
-- Dinosaurus hijau kecil
 - Protagonis utama
-- Penasaran
-- Baik hati
-- Suka belajar
+- Dinosaurus hijau lime terang (lime green)
+- Balita dinosaurus (toddler dinosaur)
+- Penasaran, baik hati, suka belajar, pemberani
 
 SIZE LOCK:
 - Height reference: 1x base size
 - Smallest core character in Dino Story Lab
-- Head very large compared to body
-- Body chubby and compact
-- Always shorter than Zippy, Neo, Tara, and Rexo
-- Eye level approximately at Rexo’s knee height
+- Head very large compared to body (kepala besar)
+- Large expressive brown eyes (mata coklat besar)
+- Cream belly (perut warna krem)
+- Glowing light-green dorsal spikes (duri punggung menyala hijau muda)
+- Round cheeks (pipi bulat)
+- Small teeth (gigi kecil)
+- Default appearance: no clothes (tanpa pakaian default)
+- Expression: innocent and curious (ekspresi polos dan penasaran)
 - Must always maintain toddler proportions`,
     color: "#22c55e",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/luma/image.png"
@@ -102,248 +112,131 @@ SIZE LOCK:
   {
     id: "tara",
     name: "Tara",
-    profile: `Tara adalah dinosaurus besar yang lembut, tenang, dan penuh kasih sayang. Ia selalu menjaga teman-temannya dan sering menjadi tempat nyaman saat ada yang sedih atau takut. Tara berbicara dengan lembut dan sabar, membuat semua orang merasa aman di dekatnya. Walaupun tubuhnya besar, Tara sangat hati-hati dan hangat. Ia menyukai suasana damai, membantu teman, dan selalu mencoba menyelesaikan masalah dengan baik. Energinya calming, protective, motherly, dan wise seperti kakak atau ibu yang baik hati.
+    profile: `Tara adalah dinosaurus berleher panjang yang lembut, tenang, sabar, bijaksana, dan penuh kasih sayang. Ia berperan sebagai Ibu Luma yang selalu menjaga teman-teman kecilnya dan menjadi figur pelindung yang hangat. Energinya menenangkan, protektif, keibuan (motherly), dan penuh kasih sayang.
 - Ibu Luma
-- Bijaksana
-- Penyabar
-- Penyayang
+- Bijaksana, penyabar, penyayang
+- Dinosaurus berleher panjang (long-neck dinosaur) berwarna biru muda lembut (soft blue/light blue)
 
 SIZE LOCK:
-- Height reference: 3x Luma
-- Largest main protagonist character
-- Tall and wide but soft silhouette
-- Taller than Rexo but less muscular
-- Massive protective body proportions
-- Long tail and large torso
-- Eye level significantly above all small dinos
-- Must always visually feel like guardian/mother figure`,
+- Soft and maternal body shape (bentuk tubuh lembut dan keibuan)
+- Light blue skin with white belly (kulit biru muda dengan perut putih)
+- Gentle smile and large expressive eyes (senyum lembut dan mata besar ekspresif)
+- Default appearance: no glasses (tanpa kacamata)
+- Proportions: realistic Pixar style dinosaur (proporsi realistis gaya Pixar)
+- Height reference: Tall long-neck silhouette, eye level significantly above toddler characters
+- Must always visually feel like a gentle guardian/mother figure`,
     color: "#16a34a",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/tara/image.png"
   },
   {
     id: "tobi",
     name: "Tobi",
-    profile: `Tobi adalah dinosaurus kecil yang lucu, heboh, dan selalu membuat kekacauan kecil yang menggemaskan. Ia sangat suka makan, bermain, dan mencoba hal-hal baru tanpa berpikir panjang. Karena terlalu semangat, Tobi sering terpeleset, menjatuhkan sesuatu, atau membuat situasi jadi lucu tanpa sengaja. Walaupun ceroboh dan sedikit chaotic, Tobi memiliki hati yang sangat baik dan selalu ingin membuat teman-temannya tertawa. Ia mudah excited terhadap makanan, permainan, dan petualangan kecil. Energinya goofy, funny, clumsy, chaotic lucu, lovable, dan penuh semangat seperti anak kecil yang selalu aktif dan tidak bisa diam.
+    profile: `Tobi adalah dinosaurus kecil yang lucu, heboh, clumsy, ceria, dan selalu menjadi penceria suasana (comic relief). Ia sangat suka makan (foodie), bermain, dan melakukan kekonyolan yang menggemaskan tanpa sengaja. Walaupun sedikit ceroboh, Tobi memiliki hati yang baik dan sangat setia kawan.
+- Sahabat Luma
+- Karakter lucu, heboh, clumsy, ceria (funny, clumsy, cheerful)
+- Peran: Comic relief & Foodie
 
-==================================================
-CHARACTER — TOBY (FUNNY CHAOTIC DINO)
-==================================================
-
-Character Type:
-funny goofy dinosaur boy
-
-Overall Proportion:
-- medium-sized dinosaur
-- round chubby proportions
-- big belly silhouette
-- comedic design
-
-Body Shape:
-- round torso
-- thick short legs
-- tiny arms
-- chunky rounded tail
-
-Head & Neck:
-- short neck
-- large goofy head
-- wide cheeks
-- oversized funny mouth
-
-Face Expression:
-- constant goofy smile
-- silly emotional energy
-- lovable chaotic expression
-
-Eyes:
-- large amber-orange cartoon eyes
-- asymmetrical goofy energy
-- playful reflections
-
-Skin & Texture:
-- warm orange body
-- cream belly
-- darker orange spots
-- smooth soft cartoon skin
-
-Signature Feature:
-- messy cream-colored food stains around mouth
-- tiny rounded back bumps
-- signature goofy smile
-
-Details:
-- tiny rounded horn bumps
-- no sharp features
-- chunky preschool silhouette
-
-Animation Style:
-- exaggerated comedy poses
-- squash-and-stretch feeling
-- funny body wobble`,
+SIZE LOCK:
+- Chubby light orange dinosaur (dinosaurus orange muda bertubuh gemuk/chubby)
+- Cream belly (perut warna krem)
+- Large buck teeth (gigi depan menonjol)
+- Wide comedic smile (senyum lebar jenaka)
+- Bright orange eyes (mata berwarna orange)
+- Rounded, toddler-safe chunky silhouette
+- Messy cream food crumbs around mouth (noda makanan di sekitar mulut)
+- Expression: goofy, happy, and excited`,
     color: "#f97316",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/tobi/image.png"
   },
   {
     id: "miko",
     name: "Miko",
-    profile: `Miko adalah dinosaurus kecil yang pintar, penasaran, dan suka mengamati hal-hal kecil di sekitarnya. Ia sering bertanya, memperhatikan detail, dan mencoba memahami bagaimana sesuatu bekerja. Miko memiliki sifat lembut dan sedikit pemalu, tetapi sangat antusias saat menemukan hal baru. Ia suka belajar bersama teman-temannya dan sering membantu menjelaskan sesuatu dengan cara yang sederhana dan lucu. Walaupun terlihat paling tenang, Miko memiliki imajinasi yang besar dan rasa ingin tahu yang tidak pernah habis. Energinya curious, thoughtful, gentle, intelligent, innocent, dan penuh wonder seperti anak kecil yang selalu ingin belajar hal baru.
+    profile: `Miko adalah dinosaurus kecil yang pintar, logis, observatif, dan selalu memikirkan solusi terbaik bagi tim. Ia memiliki sifat tenang, analitis, dan memiliki rasa ingin tahu ilmiah yang besar. Miko bertindak sebagai otak atau mentor pemecah masalah (intellectual archetype).
+- Teman pintar Luma
+- Karakter logis, observatif, cerdas (logical, observant, intellectual)
 
-==================================================
-CHARACTER — MIKO (SMART CURIOUS DINO)
-==================================================
-
-Character Type:
-smart curious little dinosaur
-
-Overall Proportion:
-- small lightweight dinosaur
-- slightly smaller than LUMA
-- agile proportions
-- curious child silhouette
-
-Body Shape:
-- slim torso
-- tiny arms and legs
-- thin flexible tail
-- slight forward leaning pose
-
-Head & Neck:
-- medium neck length
-- intelligent rounded head
-- smaller snout
-- elegant silhouette
-
-Face Expression:
-- curious innocent expression
-- slightly raised eyebrows
-- thoughtful smart personality
-
-Eyes:
-- large cyan-blue eyes
-- glossy reflections
-- analytical curious gaze
-
-Skin & Texture:
-- soft cyan-blue body
-- pale cream-blue belly
-- subtle glowing micro-spots
-- smooth preschool texture
-
-Signature Feature:
-- tiny glowing spikes along back
-- soft cyan glow
-- optional oversized round glasses
-
-Details:
-- tiny rounded spikes
-- smooth forehead
-- gentle smart silhouette
-
-Animation Style:
-- head tilt poses
-- observant curious energy
-- smart child personality`,
+SIZE LOCK:
+- Slim cyan-blue body (dinosaurus ramping berwarna biru muda cyan)
+- Large transparent round glasses (memakai kacamata bulat transparan berukuran besar - MANDATORY)
+- Turquoise eyes (mata biru kehijauan yang cemerlang di balik kacamata)
+- Cream-blue belly (perut warna biru-krem pucat)
+- Tiny glowing spikes along back with soft cyan glow (duri punggung kecil bercahaya biru-cyan lembut)
+- Default appearance: always wearing glasses
+- Expression: thoughtful, observant, and intellectual`,
     color: "#06b6d4",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/miko/image.png"
   },
   {
     id: "bibi",
     name: "Bibi",
-    profile: `Bibi adalah dinosaurus kecil yang ceria, penuh energi, dan sangat suka bernyanyi serta menari. Ia selalu membawa suasana ramai dan menyenangkan ke mana pun pergi. Bibi sangat ekspresif, suka warna-warni, dan sering menunjukkan perasaannya dengan gerakan lucu atau dance kecil. Ia senang membuat teman-temannya tertawa dan selalu berusaha menghibur saat ada yang sedih. Walaupun kadang terlalu heboh dan dramatis, Bibi memiliki hati yang lembut dan sangat peduli kepada teman-temannya. Energinya playful, artistic, cheerful, expressive, girly, dan penuh semangat seperti anak kecil yang suka tampil dan bermain bersama semua orang.
+    profile: `Bibi adalah dinosaurus kecil yang ceria, kreatif, artistik, ekspresif, dan sangat menyukai warna-warni, tari, dan musik. Ia selalu membawa keceriaan dan keindahan seni ke dalam petualangan teman-temannya.
+- Teman kreatif Luma
+- Karakter artistik, ekspresif, ceria (artistic, expressive, cheerful)
 
-=============
-CHARACTER — BIBI (PLAYFUL ARTIST DINO)
-==================================================
-
-Character Type:
-cute playful girl dinosaur
-
-Overall Proportion:
-- medium-small dinosaur
-- slightly taller than @LUMA
-- slim rounded body
-- energetic silhouette
-- dynamic playful posture
-
-Body Shape:
-- slim torso
-- soft rounded curves
-- medium legs for dancing
-- flexible expressive arms
-- medium-long tail slightly curved upward
-
-Head & Neck:
-- slightly longer neck than LUMA
-- rounded feminine head shape
-- soft silhouette
-- smooth geometry
-
-Face Expression:
-- cheerful expressive smile
-- energetic eyes
-- artistic playful personality
-- friendly toddler-safe expression
-
-Eyes:
-- large expressive eyes
-- pink-purple gradient iris
-- sparkly reflections
-- magical shimmer
-
-Skin & Texture:
-- pastel purple primary color
-- soft lavender belly
-- tiny pale yellow star patterns
-- smooth soft preschool skin
-- subtle glitter sheen
-
-Signature Feature:
-- small glowing flower accessory near head
-- soft pink glow
-- tiny glowing stars on skin
-
-Details:
-- rounded tiny ridges along neck
-- no horns
-- no spikes
-- feminine cute silhouette
-
-Animation Style:
-- bouncy movement energy
-- dance character
-- expressive poses`,
+SIZE LOCK:
+- Pastel purple/lavender body (dinosaurus berwarna lavender pastel)
+- Pink flower accessory on left head (bunga berwarna pink di kepala bagian kiri - MANDATORY)
+- Small pale yellow star markings/patterns on skin (pola bintang kecil pucat di tubuhnya)
+- Large expressive purple eyes (mata berwarna ungu yang besar dan cemerlang)
+- Soft lavender-cream belly (perut lavender-krem lembut)
+- Slim, energetic toddler-friendly body shape
+- Expression: highly cheerful, creative, and expressive`,
     color: "#a855f7",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/bibi/image.png"
   },
   {
     id: "zippy",
     name: "Zippy",
-    profile: `Zippy adalah dinosaurus kecil paling cepat dan paling penuh energi di Dino Story Lab. Ia sangat suka balapan, tantangan, dan permainan seru. Zippy selalu bergerak, sulit diam, dan sering terlalu semangat saat bermain. Kadang ia terburu-buru dan sedikit ceroboh, tetapi hatinya baik dan selalu ingin membantu teman-temannya. Zippy suka menyemangati orang lain dan membuat suasana jadi ramai dan menyenangkan. Energinya playful, competitive, sporty, chaotic lucu, dan penuh semangat seperti anak kecil yang tidak bisa berhenti berlari.
+    profile: `Zippy adalah dinosaurus tercepat dan paling berenergi di Dino Story Lab. Ia sangat menyukai balapan, aktivitas fisik, tantangan olahraga, dan selalu bergerak lincah. Zippy bersifat suportif, berenergi tinggi, dan kompetitif secara sehat.
+- Teman lincah Luma
+- Karakter berenergi tinggi, aktif, kompetitif (energetic, competitive, fast)
+- Tipe dinosaurus: Raptor kuning (yellow raptor)
 
 SIZE LOCK:
-- Height reference: 1.2x Luma
-- Slightly taller and slimmer than Luma
-- Long legs and longer tail than Luma
-- Smaller head proportion than Luma
-- Must always look lightweight and agile
-- Shorter than Neo and Tara
-- Eye level approximately at Neo’s shoulder height`,
+- Yellow body skin (dinosaurus raptor kuning terang)
+- Athletic active build (tubuh atletis, ramping, dengan pose aktif siap berlari)
+- Glowing lightning markings on hip/body (pola petir menyala di bagian pinggul/tubuh)
+- Green-yellow eyes (mata kuning-hijau dengan sorot aktif)
+- Thick active eyebrows (alis tebal yang ekspresif)
+- Long active tail for balance
+- Expression: highly energetic, determined, and playful`,
     color: "#eab308",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/zippy/image.png"
   },
   {
-    id: "rexo",
-    name: "Rexo",
-    profile: `Rexo adalah T-Rex besar yang terlihat kuat dan menyeramkan, tetapi sebenarnya sangat lembut dan baik hati. Ia sering mengantuk, bergerak lambat, dan melakukan hal-hal lucu tanpa sengaja. Walaupun tubuhnya besar, Rexo sangat hati-hati terhadap teman-temannya dan selalu ingin melindungi mereka. Rexo suka makan, tidur, dance lucu, dan bermain bersama teman-teman kecilnya. Kadang ia sedikit ceroboh karena ukuran tubuhnya besar, tetapi itu justru membuatnya semakin lucu dan menggemaskan. Energinya goofy, sleepy, protective, gentle giant, dan sangat lovable seperti boneka dinosaurus besar yang hangat.
+    id: "neo",
+    name: "Neo",
+    profile: `Neo adalah dinosaurus masa depan berwarna ungu futuristik yang sangat kreatif, jenius, dan suka menciptakan alat-alat teknologi canggih. Ia memiliki pola sirkuit menyala (glowing circuit) di tubuhnya dan mata biru neon yang cerah. Neo menyukai eksperimen ilmiah, memecahkan masalah dengan logika komputer, dan membantu teman-temannya dengan penemuannya. Energinya inventif, canggih, penuh rasa ingin tahu ilmiah, dan bersahabat seperti anak jenius pencipta teknologi.
+- Dinosaurus ungu futuristik
+- Karakter penemu / teknologi
+- Jenius dan kreatif
+- Menyukai eksperimen
 
 SIZE LOCK:
-- Height reference: 2.5x Luma
-- Very large and muscular character
-- Wider chest and shoulders than all characters except Shadow Predator
-- Much taller than Neo and Zippy
-- Slightly shorter than Tara in standing height but visually heavier
-- Massive feet and tail for stable silhouette
-- Eye level above all main cast`,
+- Height reference: 1.3x Luma
+- Cybernetic details on body
+- Sleek and clean geometry
+- Glowing circuit markings on skin
+- Eyes glow bright neon blue`,
+    color: "#8b5cf6",
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/neo/image.png"
+  },
+  {
+    id: "rexo",
+    name: "Rexo",
+    profile: `Rexo adalah T-Rex raksasa yang tampak kuat, besar, dan garang dari luar, tetapi sebenarnya memiliki hati pelindung yang sangat hangat dan setia kawan. Rexo berperan sebagai penjaga kelompok (protector archetype) yang siap melindungi teman-temannya yang lebih kecil dari marabahaya.
+- Karakter pelindung (protector archetype)
+- Penjaga yang kuat dan dapat diandalkan
+- Tipe dinosaurus: T-Rex merah gelap raksasa
+
+SIZE LOCK:
+- Red lava/magma T-Rex (dinosaurus T-Rex merah gelap bertema lava/magma)
+- Glowing magma cracks on skin (retakan magma/lava bercahaya di seluruh kulitnya)
+- Heavy muscular body (tubuh kekar, besar, berotot, dan gagah)
+- Amber/yellow-orange eyes (mata kuning-oranye yang tajam namun hangat)
+- Intimidating appearance but friendly expressions (tampilan garang/intimidatif namun berwajah ramah saat bersama Luma)
+- Massive legs and heavy tail for a powerful silhouette
+- Expression: sleepily kind, protective, or determined`,
     color: "#ef4444",
     imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/rexo/image.png"
   }
@@ -351,145 +244,106 @@ SIZE LOCK:
 
 const EMBEDDED_ENVIRONMENTS = [
   {
-    id: "home_treehouse",
-    name: "Home Treehouse",
+    id: "home_bedroom",
+    name: "Home Bedroom",
     profile: `Name:
-Home Treehouse
+Home Bedroom
 
 Visual:
-Large dinosaur treehouse, warm wood texture, cozy family atmosphere, Pixar style, child friendly, soft sunlight, safe environment, toys scattered around, warm ambient light from windows.
+Modern preschool bedroom, wooden floor, dinosaur toys, warm morning light, Pixar style, child friendly, soft light, cozy and clean.
 
 Story Usage:
 Best for:
-- family moments
-- emotional scenes
-- teaching moments
-- morning routine
-- rainy day scenes
-- resting
-
-Avoid:
-- conflict chase
-- danger
-- competition
-- high tension`,
-    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/home_treehouse.png"
+- waking up/morning routine
+- playing with toys in room
+- showing family environment
+- peaceful scenes`,
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/home_bedroom.png"
   },
   {
-    id: "playground",
-    name: "Playground",
+    id: "modern_preschool",
+    name: "Modern Preschool",
     profile: `Name:
-Playground
+Modern Preschool
 
 Visual:
-Grassy playground area, colorful swings and slides made of smooth wood and stone, bright daylight, Pixar style, child friendly, vibrant preschool garden, dynamic playground equipment.
+Colorful classroom, modern furniture, educational toys, Montessori inspired, bright daylight, Pixar style, child friendly, preschool activities.
 
 Story Usage:
 Best for:
-- playful moments
-- social interactions
-- competition
-- sharing toys
-- learning games
-- activity
-
-Avoid:
-- sleeping
-- sad emotions
-- high danger`,
-    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/playground.png"
+- learning activities
+- drawing, playing with Montessori toys
+- group tasks
+- teacher guidance`,
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/modern_preschool.png"
   },
   {
-    id: "forest",
-    name: "Forest",
+    id: "playroom",
+    name: "Playroom",
     profile: `Name:
-Forest
+Playroom
 
 Visual:
-Lush green forest path, bright natural sunrays filtering through canopy, colourful flowers, friendly giant ferns, Pixar style, child friendly, soft forest floor, light breeze.
+Pastel walls, toy shelves, foam mats, sunlight, Pixar style, child friendly, spacious kids playroom.
 
 Story Usage:
 Best for:
-- adventure moments
-- discovery
-- finding lost objects
-- walking together
-- curious exploration
-
-Avoid:
+- playing with friends
 - indoor activities
-- sleep routines
-- scary monsters`,
-    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/forest.png"
+- building blocks / matching shapes
+- messy play resolving`,
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/playroom.png"
   },
   {
-    id: "school",
-    name: "School",
+    id: "dino_city_park",
+    name: "Dino City Park",
     profile: `Name:
-School
+Dino City Park
 
 Visual:
-Preschool classroom or school yard, colorful blackboard, mini wood desks, drawings on the walls, bright daylight, Pixar style, child friendly, learning items.
+Modern pathways, flowers, giant trees, safe playground, bright daylight, Pixar style, child friendly, vibrant city park scenery.
 
 Story Usage:
 Best for:
-- learning moments
-- group activities
-- teacher explanation
-- sharing books
-- solving problems together
-
-Avoid:
-- family intimacy
-- high physical danger
-- bedtime routine`,
-    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/school.png"
+- outdoor racing (Zippy/Tobi)
+- active games
+- public playground fun
+- walking with parent (Tara)`,
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/dino_city_park.png"
   },
   {
-    id: "lake",
-    name: "Lake",
+    id: "dino_school_entrance",
+    name: "Dino School Entrance",
     profile: `Name:
-Lake
+Dino School Entrance
 
 Visual:
-Calm blue lake with clear water reflection, grassy bank, small wooden dock, friendly aquatic plants, soft warm sunlight, Pixar style, child friendly, gentle waves.
+Modern preschool building, colorful signage, welcoming design, Pixar style, child friendly, outdoor school front yard.
 
 Story Usage:
 Best for:
-- reflection
-- calming moments
-- feeding fish
-- boating
-- cool down
-
-Avoid:
-- running fast
-- classroom teaching
-- heavy conflict`,
-    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/lake.png"
+- arriving at school
+- meeting friends in the morning
+- saying goodbye to parents
+- school bus arrivals`,
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/dino_school_entrance.png"
   },
   {
-    id: "rainy_day",
-    name: "Rainy Day",
+    id: "family_living_room",
+    name: "Family Living Room",
     profile: `Name:
-Rainy Day
+Family Living Room
 
 Visual:
-Cozy dinosaur shelter or window view of soft rain falling outside, gentle raindrops on green leaves, mist, warm interior lighting, Pixar style, child friendly, calming blue-grey tones.
+Modern cozy interior, warm lighting, educational toys, Pixar style, child friendly, soft couches, family gathering space.
 
 Story Usage:
 Best for:
-- cozy storytelling
-- indoor games
-- sharing umbrella
-- splashing in puddles
-- learning about weather
-
-Avoid:
-- sunny activities
-- picnics
-- high tension`,
-    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/rainy_day.png"
+- family interaction
+- evening routines
+- reading books together
+- showing household products`,
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/family_living_room.png"
   }
 ];
 
@@ -1250,7 +1104,7 @@ export default function SimpleStoryboardGenerator() {
   const [customProductStyle, setCustomProductStyle] = useState("");
 
   const [envMode, setEnvMode] = useState("auto"); // "auto" or "manual"
-  const [selectedEnvironment, setSelectedEnvironment] = useState("home_treehouse");
+  const [selectedEnvironment, setSelectedEnvironment] = useState("home_bedroom");
   
   const [duration, setDuration] = useState("60s");
   
