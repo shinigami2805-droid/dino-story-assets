@@ -1,0 +1,584 @@
+Ini saya rapihkan menjadi **Product Requirement Document (PRD) + Master Prompt untuk Google Antigravity**, sehingga AI coding agent bisa langsung memahami tujuan, scope, workflow, UI, dan output yang Anda inginkan.
+
+---
+
+# PROJECT BRIEF
+
+## Project Name
+
+**Dino Story Lab Storyboard Generator**
+
+---
+
+## Objective
+
+Membangun desktop tool sederhana (mirip UGC Affiliate Generator) yang membantu menghasilkan storyboard video pendek vertikal untuk channel Dino Story Lab secara otomatis menggunakan LLM API (Gemini, OpenRouter, Claude, GPT, dll).
+
+Tujuan utama tool:
+
+- Mempercepat pembuatan storyboard affiliate soft-selling.
+- Menjaga konsistensi karakter Dino Story Lab.
+- Menjaga konsistensi environment dan universe.
+- Mengurangi pekerjaan manual prompt engineering.
+- Output siap digunakan untuk image generation dan video production pipeline.
+
+---
+
+# CORE CONCEPT
+
+User tidak perlu menulis prompt panjang.
+
+Workflow cukup:
+
+1. Upload foto produk affiliate.
+2. Pilih karakter utama.
+3. Pilih konsep cerita.
+4. Klik Generate.
+5. Sistem menghasilkan storyboard lengkap.
+
+---
+
+# REFERENCE SYSTEM
+
+Tool harus memiliki Knowledge Base bawaan (default locked knowledge).
+
+Knowledge Base ini selalu disisipkan ke prompt LLM.
+
+---
+
+## Character Bible (detail karakter terlampir folder /assets/characters)
+
+### Luma
+
+- Dinosaurus hijau kecil
+- Protagonis utama
+- Penasaran
+- Baik hati
+- Suka belajar
+
+### Tara
+
+- Ibu Luma
+- Bijaksana
+- Penyabar
+- Penyayang
+
+### Tobi
+
+- Dinosaurus oranye
+- Ceroboh
+- Lucu
+- Sering menyebabkan masalah tanpa sengaja
+
+### Miko
+
+- Dinosaurus biru
+- Berkacamata
+- Pintar
+- Suka mencari solusi
+
+### Bibi
+
+- Dinosaurus ungu muda
+- Ceria
+- Empatik
+
+### Zippy
+
+- Dinosaurus kuning
+- Aktif
+- Energik
+
+### Rexo
+
+- Dinosaurus merah
+- Keras kepala
+- Rival
+- Tidak jahat
+
+---
+
+# CHARACTER VISUAL LOCK
+
+Tool harus memiliki folder:
+
+```
+/assets/characters
+```
+
+berisi:
+
+```
+luma.jpg
+tara.jpg
+tobi.jpg
+miko.jpg
+bibi.jpg
+zippy.jpg
+rexo.jpg
+```
+
+Semua gambar ini menjadi reference permanen.
+
+LLM selalu diberi deskripsi karakter dari reference tersebut.
+
+---
+
+# ENVIRONMENT BIBLE
+
+Environment default Dino Story Lab (/assets/environment):
+
+- Rumah pohon dinosaurus
+- Taman bermain
+- Hutan cerah
+- Danau kecil
+- Jalan setapak
+- Area sekolah
+- Ruang belajar
+- Lapangan rumput
+- Area hujan
+- Area petualangan
+
+Environment harus:
+
+- aman
+- ramah anak
+- colorful
+- Pixar style
+- cinematic 3D animation
+- wholesome
+- Vibrant, premium cinematic 3D animation. Volumetric lighting, subsurface scattering, rich tactile textures. Exaggerated, highly expressive character designs with prominent facial features and vivid emotional depth. Characters ignore the camera. Uncropped full frame, textless, no letterboxing.
+
+---
+
+Character/Asset sheet (affiliate product):
+Visual Style: Vibrant, premium cinematic 3D animation. Volumetric lighting, subsurface scattering, rich tactile textures. Exaggerated, highly expressive character designs with prominent facial features and vivid emotional depth. Characters ignore the camera. Uncropped full frame, textless, no letterboxing.
+
+# PRODUCT INPUT
+
+User dapat upload:
+
+- PNG
+- JPG
+- WEBP
+
+Produk affiliate akan menjadi:
+
+"Story Support Object"
+
+Bukan fokus utama cerita.
+
+Produk tidak boleh terasa seperti iklan.
+
+---
+
+# STORY RULES
+
+Aturan ini HARUS selalu dikirim ke LLM.
+
+---
+
+## Rule 1
+
+Fokus utama adalah cerita.
+
+---
+
+## Rule 2
+
+Produk hanya muncul secara natural.
+
+---
+
+## Rule 3
+
+Tidak boleh terdengar seperti iklan.
+
+---
+
+## Rule 4
+
+Konflik harus muncul dalam 3 detik pertama.
+
+---
+
+## Rule 5
+
+Harus ada momen emosional.
+
+---
+
+## Rule 6
+
+Harus ada penyelesaian yang memuaskan.
+
+---
+
+## Rule 7
+
+Harus ada moral story.
+
+---
+
+## Rule 8
+
+Ending membuat orang tua berpikir:
+
+"Produk ini berguna."
+
+Tanpa hard selling.
+
+---
+
+## Rule 9
+
+Dialog pendek.
+
+---
+
+## Rule 10
+
+Target usia:
+
+4–10 tahun.
+
+---
+
+# STORY CONCEPT SELECTOR
+
+Dropdown konsep.
+
+Contoh:
+
+---
+
+### Busy Book Hilang
+
+Konflik:
+
+Luma kehilangan halaman favoritnya.
+
+Moral:
+
+Menjaga barang milik sendiri.
+
+---
+
+### Lupa Waktu Bermain
+
+Konflik:
+
+Luma terlalu asyik bermain sampai lupa makan.
+
+Moral:
+
+Mengatur waktu.
+
+---
+
+### Tobi Merusakkan Mainan
+
+Konflik:
+
+Tobi tidak sengaja melepas bagian mainan.
+
+Moral:
+
+Bertanggung jawab atas kesalahan.
+
+---
+
+### Belajar Bersama
+
+Konflik:
+
+Teman-teman berebut.
+
+Moral:
+
+Kerja sama.
+
+---
+
+### Takut Mencoba
+
+Konflik:
+
+Luma takut mencoba sesuatu yang baru.
+
+Moral:
+
+Berani belajar.
+
+---
+
+User juga dapat memilih:
+
+```
+Custom Concept
+```
+
+dan menulis konsep sendiri.
+
+---
+
+# UI FLOW
+
+## Step 1
+
+Upload Product Image
+
+---
+
+## Step 2
+
+Select Main Character
+
+Dropdown:
+
+- Luma
+- Tara
+- Tobi
+- Miko
+- Bibi
+- Zippy
+- Rexo
+
+---
+
+## Step 3
+
+Select Story Concept
+
+Dropdown.
+
+---
+
+## Step 4
+
+Duration
+
+Pilihan:
+
+- 30 detik
+- 45 detik
+- 60 detik
+
+---
+
+## Step 5
+
+Generate Storyboard
+
+Button.
+
+---
+
+# API LAYER
+
+Support:
+
+- Gemini API
+- OpenRouter
+- Claude
+- GPT
+
+Setting:
+
+```
+Provider
+API Key
+Model
+Temperature
+```
+
+---
+
+# OUTPUT FORMAT
+
+LLM HARUS menghasilkan format berikut.
+
+---
+
+# 1. Judul Cerita
+
+---
+
+# 2. Hook 3 Detik Pertama
+
+---
+
+# 3. Storyboard 10 Scene
+
+---
+
+Untuk setiap scene:
+
+### Scene X
+
+Durasi:
+
+Narasi:
+
+Visual Prompt:
+
+Camera Angle:
+
+Emotion:
+
+Environment:
+
+Character:
+
+---
+
+# 4. Produk Muncul Pada Scene
+
+---
+
+# 5. Moral Story
+
+---
+
+# 6. CTA Soft Selling
+
+CTA harus sangat natural.
+
+Tidak boleh hard selling.
+
+---
+
+# IMAGE GENERATION PROMPT RULE
+
+Setiap scene harus menghasilkan prompt yang siap digunakan ke:
+
+- Midjourney
+- Flux
+- Gemini Image
+- GPT Image
+- Kling
+- Higgsfield
+
+Prompt wajib berisi:
+
+### Character Consistency
+
+Menggunakan karakter sesuai Dino Story Lab reference.
+
+### Environment Consistency
+
+Menggunakan environment Dino Story Lab.
+
+### Product Placement
+
+Natural.
+
+Tidak seperti iklan.
+
+### Style
+
+Pixar quality, cinematic lighting, colorful, child-friendly, 3D animation, vertical 9:16, highly detailed, consistent character design.
+
+---
+
+# MUSIC GENERATOR OUTPUT
+
+Tambahkan output khusus FlowMusic / Suno.
+
+Format:
+
+### Music Prompt
+
+Mood:
+
+Genre:
+
+Instruments:
+
+Energy Curve:
+
+Description:
+
+Contoh:
+
+```
+Cute children's adventure soundtrack,
+Pixar style emotional storytelling,
+soft ukulele,
+gentle piano,
+playful marimba,
+light orchestral strings,
+warm and wholesome,
+build curiosity in beginning,
+small emotional moment in middle,
+happy resolution ending,
+family friendly,
+60 seconds
+```
+
+---
+
+# TECHNICAL IMPLEMENTATION
+
+Disarankan:
+
+Frontend:
+
+- React
+- Vite
+- Tailwind
+
+Desktop:
+
+- Electron
+
+Storage:
+
+```
+/assets/characters
+/assets/environments
+/uploads/products
+```
+
+Prompt Builder:
+
+```
+systemPrompt.ts
+characterBible.ts
+environmentBible.ts
+storyRules.ts
+```
+
+Generator Flow:
+
+```
+Upload Product
+↓
+Choose Character
+↓
+Choose Story Concept
+↓
+Build Master Prompt
+↓
+Send to LLM API
+↓
+Generate Storyboard
+↓
+Copy / Export Markdown
+```
+
+---
+
+## Target Hasil Akhir
+
+Saya ingin tool internal seperti UGC Affiliate Generator, tetapi khusus untuk **Dino Story Lab**, yang menghasilkan **storyboard affiliate soft-selling otomatis**, menjaga konsistensi karakter dan universe, serta menghasilkan:
+
+- Storyboard lengkap
+- Prompt gambar per scene
+- Prompt musik
+- Moral story
+- CTA natural
+
+dalam satu kali klik Generate.
+
+Jika dieksekusi dengan benar, tool ini akan mengubah proses pembuatan storyboard dari 15–30 menit menjadi kurang dari 1 menit per video.

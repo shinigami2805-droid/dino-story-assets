@@ -1,0 +1,20 @@
+# Ignore node_modules
+**/node_modules/
+
+# Ignore local environment files
+.env
+*.local
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore OS files
+Thumbs.db
+.DS_Store
+
+# Ignore other project folders to keep this repository focused only on assets
+/UGC Affiliate Generator/
+/UGC Affiliate Generator Outfit-20260612T145957Z-3-001/
+/UGC Affiliate Generator-20260612T150048Z-3-001/
+/dino-story-generator/

@@ -1,0 +1,2069 @@
+import React, { useState, useRef } from "react";
+
+const STEPS = [
+  "Upload Product",
+  "Main Character",
+  "Supporting Characters",
+  "Conflict Engine",
+  "Moral Engine",
+  "Product Style",
+  "Environment Mode",
+  "Duration",
+  "Generate"
+];
+
+const CONFLICT_OPTIONS = [
+  "Kehilangan Barang",
+  "Lupa Tanggung Jawab",
+  "Takut Mencoba",
+  "Salah Paham",
+  "Berebut Mainan",
+  "Melanggar Janji",
+  "Terlalu Penasaran",
+  "Tidak Mau Berbagi",
+  "Tidak Jujur",
+  "Custom"
+];
+
+const MORAL_OPTIONS = [
+  "Tanggung Jawab",
+  "Kejujuran",
+  "Kerja Sama",
+  "Disiplin",
+  "Empati",
+  "Keberanian",
+  "Kesabaran",
+  "Bersyukur",
+  "Custom"
+];
+
+const PRODUCT_STYLE_OPTIONS = [
+  "Background Object",
+  "Problem Solver",
+  "Learning Tool",
+  "Reward Object",
+  "Discovery Object",
+  "Family Activity",
+  "Custom"
+];
+
+const RELATIONSHIPS = {
+  "luma-tara": "Tara is Luma's wise, patient, and loving mother.",
+  "luma-tobi": "Tobi is Luma's playful and clumsy best friend.",
+  "luma-miko": "Miko is Luma's smart, problem-solving mentor and friend.",
+  "luma-bibi": "Bibi is Luma's cheerful and supportive artistic friend.",
+  "luma-zippy": "Zippy is Luma's active, energetic adventure buddy.",
+  "luma-rexo": "Rexo is Luma's stubborn but friendly rival.",
+  "tara-tobi": "Tara is a patient and guiding motherly figure to clumsy Tobi.",
+  "tara-miko": "Tara highly appreciates Miko's quiet intelligence and gentle nature.",
+  "tara-bibi": "Tara enjoys Bibi's cheerful music and dances.",
+  "tara-zippy": "Tara watches over Zippy's active running and adventures.",
+  "tara-rexo": "Tara is patient and guiding with Rexo's stubbornness.",
+  "tobi-miko": "Tobi's clumsiness often gets resolved by Miko's smart solutions.",
+  "tobi-bibi": "Tobi and Bibi make a fun and chaotic duo (clumsy + energetic).",
+  "tobi-zippy": "Tobi often tries to race with Zippy and trips.",
+  "tobi-rexo": "Tobi and Rexo often get into silly, low-stakes arguments.",
+  "miko-bibi": "Miko's quiet intelligence balances Bibi's high-energy arts.",
+  "miko-zippy": "Miko plans the path while Zippy runs the adventure.",
+  "miko-rexo": "Miko uses logic to solve Rexo's stubborn challenges.",
+  "bibi-zippy": "Bibi and Zippy share a highly active, cheerful, and fast-paced friendship.",
+  "bibi-rexo": "Bibi tries to cheer up Rexo when he gets stubborn.",
+  "zippy-rexo": "Zippy and Rexo love competing in races and physical games."
+};
+
+function getRelationshipText(char1, char2) {
+  const key1 = `${char1}-${char2}`;
+  const key2 = `${char2}-${char1}`;
+  return RELATIONSHIPS[key1] || RELATIONSHIPS[key2] || `${char1.toUpperCase()} and ${char2.toUpperCase()} are friends in the Dino Story Lab universe.`;
+}
+
+const EMBEDDED_CHARACTERS = [
+  {
+    id: "luma",
+    name: "Luma",
+    profile: `Luma adalah dinosaurus kecil yang lucu, penasaran, dan penuh semangat. Ia sangat suka belajar hal baru, bermain warna-warni, bernyanyi, dan membantu teman-temannya. Luma memiliki hati yang lembut, mudah kagum dengan hal kecil, dan selalu mencoba membuat semua orang tersenyum. Kadang sedikit ceroboh dan terlalu excited, tetapi selalu baik hati dan mudah berteman. Energinya hangat, playful, innocent, dan penuh rasa ingin tahu seperti anak kecil usia 3-5 tahun.
+- Dinosaurus hijau kecil
+- Protagonis utama
+- Penasaran
+- Baik hati
+- Suka belajar
+
+SIZE LOCK:
+- Height reference: 1x base size
+- Smallest core character in Dino Story Lab
+- Head very large compared to body
+- Body chubby and compact
+- Always shorter than Zippy, Neo, Tara, and Rexo
+- Eye level approximately at Rexo’s knee height
+- Must always maintain toddler proportions`,
+    color: "#22c55e",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/luma/image.png"
+  },
+  {
+    id: "tara",
+    name: "Tara",
+    profile: `Tara adalah dinosaurus besar yang lembut, tenang, dan penuh kasih sayang. Ia selalu menjaga teman-temannya dan sering menjadi tempat nyaman saat ada yang sedih atau takut. Tara berbicara dengan lembut dan sabar, membuat semua orang merasa aman di dekatnya. Walaupun tubuhnya besar, Tara sangat hati-hati dan hangat. Ia menyukai suasana damai, membantu teman, dan selalu mencoba menyelesaikan masalah dengan baik. Energinya calming, protective, motherly, dan wise seperti kakak atau ibu yang baik hati.
+- Ibu Luma
+- Bijaksana
+- Penyabar
+- Penyayang
+
+SIZE LOCK:
+- Height reference: 3x Luma
+- Largest main protagonist character
+- Tall and wide but soft silhouette
+- Taller than Rexo but less muscular
+- Massive protective body proportions
+- Long tail and large torso
+- Eye level significantly above all small dinos
+- Must always visually feel like guardian/mother figure`,
+    color: "#16a34a",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/tara/image.png"
+  },
+  {
+    id: "tobi",
+    name: "Tobi",
+    profile: `Tobi adalah dinosaurus kecil yang lucu, heboh, dan selalu membuat kekacauan kecil yang menggemaskan. Ia sangat suka makan, bermain, dan mencoba hal-hal baru tanpa berpikir panjang. Karena terlalu semangat, Tobi sering terpeleset, menjatuhkan sesuatu, atau membuat situasi jadi lucu tanpa sengaja. Walaupun ceroboh dan sedikit chaotic, Tobi memiliki hati yang sangat baik dan selalu ingin membuat teman-temannya tertawa. Ia mudah excited terhadap makanan, permainan, dan petualangan kecil. Energinya goofy, funny, clumsy, chaotic lucu, lovable, dan penuh semangat seperti anak kecil yang selalu aktif dan tidak bisa diam.
+
+==================================================
+CHARACTER — TOBY (FUNNY CHAOTIC DINO)
+==================================================
+
+Character Type:
+funny goofy dinosaur boy
+
+Overall Proportion:
+- medium-sized dinosaur
+- round chubby proportions
+- big belly silhouette
+- comedic design
+
+Body Shape:
+- round torso
+- thick short legs
+- tiny arms
+- chunky rounded tail
+
+Head & Neck:
+- short neck
+- large goofy head
+- wide cheeks
+- oversized funny mouth
+
+Face Expression:
+- constant goofy smile
+- silly emotional energy
+- lovable chaotic expression
+
+Eyes:
+- large amber-orange cartoon eyes
+- asymmetrical goofy energy
+- playful reflections
+
+Skin & Texture:
+- warm orange body
+- cream belly
+- darker orange spots
+- smooth soft cartoon skin
+
+Signature Feature:
+- messy cream-colored food stains around mouth
+- tiny rounded back bumps
+- signature goofy smile
+
+Details:
+- tiny rounded horn bumps
+- no sharp features
+- chunky preschool silhouette
+
+Animation Style:
+- exaggerated comedy poses
+- squash-and-stretch feeling
+- funny body wobble`,
+    color: "#f97316",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/tobi/image.png"
+  },
+  {
+    id: "miko",
+    name: "Miko",
+    profile: `Miko adalah dinosaurus kecil yang pintar, penasaran, dan suka mengamati hal-hal kecil di sekitarnya. Ia sering bertanya, memperhatikan detail, dan mencoba memahami bagaimana sesuatu bekerja. Miko memiliki sifat lembut dan sedikit pemalu, tetapi sangat antusias saat menemukan hal baru. Ia suka belajar bersama teman-temannya dan sering membantu menjelaskan sesuatu dengan cara yang sederhana dan lucu. Walaupun terlihat paling tenang, Miko memiliki imajinasi yang besar dan rasa ingin tahu yang tidak pernah habis. Energinya curious, thoughtful, gentle, intelligent, innocent, dan penuh wonder seperti anak kecil yang selalu ingin belajar hal baru.
+
+==================================================
+CHARACTER — MIKO (SMART CURIOUS DINO)
+==================================================
+
+Character Type:
+smart curious little dinosaur
+
+Overall Proportion:
+- small lightweight dinosaur
+- slightly smaller than LUMA
+- agile proportions
+- curious child silhouette
+
+Body Shape:
+- slim torso
+- tiny arms and legs
+- thin flexible tail
+- slight forward leaning pose
+
+Head & Neck:
+- medium neck length
+- intelligent rounded head
+- smaller snout
+- elegant silhouette
+
+Face Expression:
+- curious innocent expression
+- slightly raised eyebrows
+- thoughtful smart personality
+
+Eyes:
+- large cyan-blue eyes
+- glossy reflections
+- analytical curious gaze
+
+Skin & Texture:
+- soft cyan-blue body
+- pale cream-blue belly
+- subtle glowing micro-spots
+- smooth preschool texture
+
+Signature Feature:
+- tiny glowing spikes along back
+- soft cyan glow
+- optional oversized round glasses
+
+Details:
+- tiny rounded spikes
+- smooth forehead
+- gentle smart silhouette
+
+Animation Style:
+- head tilt poses
+- observant curious energy
+- smart child personality`,
+    color: "#06b6d4",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/miko/image.png"
+  },
+  {
+    id: "bibi",
+    name: "Bibi",
+    profile: `Bibi adalah dinosaurus kecil yang ceria, penuh energi, dan sangat suka bernyanyi serta menari. Ia selalu membawa suasana ramai dan menyenangkan ke mana pun pergi. Bibi sangat ekspresif, suka warna-warni, dan sering menunjukkan perasaannya dengan gerakan lucu atau dance kecil. Ia senang membuat teman-temannya tertawa dan selalu berusaha menghibur saat ada yang sedih. Walaupun kadang terlalu heboh dan dramatis, Bibi memiliki hati yang lembut dan sangat peduli kepada teman-temannya. Energinya playful, artistic, cheerful, expressive, girly, dan penuh semangat seperti anak kecil yang suka tampil dan bermain bersama semua orang.
+
+=============
+CHARACTER — BIBI (PLAYFUL ARTIST DINO)
+==================================================
+
+Character Type:
+cute playful girl dinosaur
+
+Overall Proportion:
+- medium-small dinosaur
+- slightly taller than @LUMA
+- slim rounded body
+- energetic silhouette
+- dynamic playful posture
+
+Body Shape:
+- slim torso
+- soft rounded curves
+- medium legs for dancing
+- flexible expressive arms
+- medium-long tail slightly curved upward
+
+Head & Neck:
+- slightly longer neck than LUMA
+- rounded feminine head shape
+- soft silhouette
+- smooth geometry
+
+Face Expression:
+- cheerful expressive smile
+- energetic eyes
+- artistic playful personality
+- friendly toddler-safe expression
+
+Eyes:
+- large expressive eyes
+- pink-purple gradient iris
+- sparkly reflections
+- magical shimmer
+
+Skin & Texture:
+- pastel purple primary color
+- soft lavender belly
+- tiny pale yellow star patterns
+- smooth soft preschool skin
+- subtle glitter sheen
+
+Signature Feature:
+- small glowing flower accessory near head
+- soft pink glow
+- tiny glowing stars on skin
+
+Details:
+- rounded tiny ridges along neck
+- no horns
+- no spikes
+- feminine cute silhouette
+
+Animation Style:
+- bouncy movement energy
+- dance character
+- expressive poses`,
+    color: "#a855f7",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/bibi/image.png"
+  },
+  {
+    id: "zippy",
+    name: "Zippy",
+    profile: `Zippy adalah dinosaurus kecil paling cepat dan paling penuh energi di Dino Story Lab. Ia sangat suka balapan, tantangan, dan permainan seru. Zippy selalu bergerak, sulit diam, dan sering terlalu semangat saat bermain. Kadang ia terburu-buru dan sedikit ceroboh, tetapi hatinya baik dan selalu ingin membantu teman-temannya. Zippy suka menyemangati orang lain dan membuat suasana jadi ramai dan menyenangkan. Energinya playful, competitive, sporty, chaotic lucu, dan penuh semangat seperti anak kecil yang tidak bisa berhenti berlari.
+
+SIZE LOCK:
+- Height reference: 1.2x Luma
+- Slightly taller and slimmer than Luma
+- Long legs and longer tail than Luma
+- Smaller head proportion than Luma
+- Must always look lightweight and agile
+- Shorter than Neo and Tara
+- Eye level approximately at Neo’s shoulder height`,
+    color: "#eab308",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/zippy/image.png"
+  },
+  {
+    id: "rexo",
+    name: "Rexo",
+    profile: `Rexo adalah T-Rex besar yang terlihat kuat dan menyeramkan, tetapi sebenarnya sangat lembut dan baik hati. Ia sering mengantuk, bergerak lambat, dan melakukan hal-hal lucu tanpa sengaja. Walaupun tubuhnya besar, Rexo sangat hati-hati terhadap teman-temannya dan selalu ingin melindungi mereka. Rexo suka makan, tidur, dance lucu, dan bermain bersama teman-teman kecilnya. Kadang ia sedikit ceroboh karena ukuran tubuhnya besar, tetapi itu justru membuatnya semakin lucu dan menggemaskan. Energinya goofy, sleepy, protective, gentle giant, dan sangat lovable seperti boneka dinosaurus besar yang hangat.
+
+SIZE LOCK:
+- Height reference: 2.5x Luma
+- Very large and muscular character
+- Wider chest and shoulders than all characters except Shadow Predator
+- Much taller than Neo and Zippy
+- Slightly shorter than Tara in standing height but visually heavier
+- Massive feet and tail for stable silhouette
+- Eye level above all main cast`,
+    color: "#ef4444",
+    imageUrl: "http://127.0.0.1:4000/assets/characters/rexo/image.png"
+  }
+];
+
+const EMBEDDED_ENVIRONMENTS = [
+  {
+    id: "home_treehouse",
+    name: "Home Treehouse",
+    profile: `Name:
+Home Treehouse
+
+Visual:
+Large dinosaur treehouse, warm wood texture, cozy family atmosphere, Pixar style, child friendly, soft sunlight, safe environment, toys scattered around, warm ambient light from windows.
+
+Story Usage:
+Best for:
+- family moments
+- emotional scenes
+- teaching moments
+- morning routine
+- rainy day scenes
+- resting
+
+Avoid:
+- conflict chase
+- danger
+- competition
+- high tension`,
+    imageUrl: "http://127.0.0.1:4000/assets/environment/home_treehouse.png"
+  },
+  {
+    id: "playground",
+    name: "Playground",
+    profile: `Name:
+Playground
+
+Visual:
+Grassy playground area, colorful swings and slides made of smooth wood and stone, bright daylight, Pixar style, child friendly, vibrant preschool garden, dynamic playground equipment.
+
+Story Usage:
+Best for:
+- playful moments
+- social interactions
+- competition
+- sharing toys
+- learning games
+- activity
+
+Avoid:
+- sleeping
+- sad emotions
+- high danger`,
+    imageUrl: "http://127.0.0.1:4000/assets/environment/playground.png"
+  },
+  {
+    id: "forest",
+    name: "Forest",
+    profile: `Name:
+Forest
+
+Visual:
+Lush green forest path, bright natural sunrays filtering through canopy, colourful flowers, friendly giant ferns, Pixar style, child friendly, soft forest floor, light breeze.
+
+Story Usage:
+Best for:
+- adventure moments
+- discovery
+- finding lost objects
+- walking together
+- curious exploration
+
+Avoid:
+- indoor activities
+- sleep routines
+- scary monsters`,
+    imageUrl: "http://127.0.0.1:4000/assets/environment/forest.png"
+  },
+  {
+    id: "school",
+    name: "School",
+    profile: `Name:
+School
+
+Visual:
+Preschool classroom or school yard, colorful blackboard, mini wood desks, drawings on the walls, bright daylight, Pixar style, child friendly, learning items.
+
+Story Usage:
+Best for:
+- learning moments
+- group activities
+- teacher explanation
+- sharing books
+- solving problems together
+
+Avoid:
+- family intimacy
+- high physical danger
+- bedtime routine`,
+    imageUrl: "http://127.0.0.1:4000/assets/environment/school.png"
+  },
+  {
+    id: "lake",
+    name: "Lake",
+    profile: `Name:
+Lake
+
+Visual:
+Calm blue lake with clear water reflection, grassy bank, small wooden dock, friendly aquatic plants, soft warm sunlight, Pixar style, child friendly, gentle waves.
+
+Story Usage:
+Best for:
+- reflection
+- calming moments
+- feeding fish
+- boating
+- cool down
+
+Avoid:
+- running fast
+- classroom teaching
+- heavy conflict`,
+    imageUrl: "http://127.0.0.1:4000/assets/environment/lake.png"
+  },
+  {
+    id: "rainy_day",
+    name: "Rainy Day",
+    profile: `Name:
+Rainy Day
+
+Visual:
+Cozy dinosaur shelter or window view of soft rain falling outside, gentle raindrops on green leaves, mist, warm interior lighting, Pixar style, child friendly, calming blue-grey tones.
+
+Story Usage:
+Best for:
+- cozy storytelling
+- indoor games
+- sharing umbrella
+- splashing in puddles
+- learning about weather
+
+Avoid:
+- sunny activities
+- picnics
+- high tension`,
+    imageUrl: "http://127.0.0.1:4000/assets/environment/rainy_day.png"
+  }
+];
+
+const CSS_STYLE = `
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap');
+
+.dino-story-lab-app {
+  --bg-color: #060608;
+  --panel-bg: #0d0d12;
+  --panel-border: #1a1a24;
+  --text-primary: #f0ebd8;
+  --text-secondary: #8c8c9e;
+  --accent-gold: #c9a96e;
+  --accent-gold-hover: #e6c587;
+  --accent-green: #4ade80;
+  --accent-blue: #3b82f6;
+  --danger-color: #ef4444;
+  --transition-speed: 0.25s;
+
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'DM Sans', 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 30px 20px 80px;
+  box-sizing: border-box;
+}
+
+.dino-story-lab-app * {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Header styling */
+.header {
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 24px;
+  margin-bottom: 35px;
+  background: radial-gradient(circle at top left, rgba(201, 169, 110, 0.08), transparent 40%);
+}
+
+.logo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Grid Layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards */
+.form-card, .result-card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  min-height: 580px;
+}
+
+/* Wizard Stepper */
+.wizard-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 20px;
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity var(--transition-speed), transform var(--transition-speed);
+}
+
+.step-indicator:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.step-indicator.active {
+  opacity: 1;
+}
+
+.step-indicator.completed .step-num {
+  background-color: var(--accent-gold);
+  color: #000;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--accent-gold);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.step-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Form controls */
+.step-pane h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.3px;
+}
+
+.upload-dropzone {
+  border-radius: 12px;
+  padding: 30px 16px;
+  text-align: center;
+  cursor: pointer;
+  background: #08080c;
+  transition: all var(--transition-speed) ease-in-out;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.upload-dropzone:hover {
+  background: #111118;
+}
+
+.upload-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.upload-dropzone p {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.upload-dropzone small {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.img-preview {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.input-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label, .dropdown-panel label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.input-group input, .input-group textarea, .dropdown-panel select {
+  width: 100%;
+  background-color: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: border-color var(--transition-speed);
+}
+
+.input-group input:focus, .input-group textarea:focus, .dropdown-panel select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+.dropdown-panel {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Characters Grid Selector */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom scrollbar */
+.characters-grid::-webkit-scrollbar, .scenes-list::-webkit-scrollbar {
+  width: 6px;
+}
+.characters-grid::-webkit-scrollbar-track, .scenes-list::-webkit-scrollbar-track {
+  background: #08080c;
+  border-radius: 10px;
+}
+.characters-grid::-webkit-scrollbar-thumb, .scenes-list::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: 10px;
+}
+
+.char-card {
+  background-color: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  position: relative;
+}
+
+.char-card:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+.char-card.selected {
+  background-color: rgba(201, 169, 110, 0.08);
+  border: 2px solid var(--accent-gold);
+}
+
+.char-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border: 2px solid var(--panel-border);
+}
+
+.char-avatar-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--panel-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.char-card h4 {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.char-desc-snippet {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  display: block;
+}
+
+.badge-selected {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: var(--accent-gold);
+  color: #000;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+
+.relationship-preview {
+  background-color: #08080c;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 24px;
+  border-left: 3px solid var(--accent-gold);
+}
+
+.relationship-preview h4 {
+  margin: 0 0 8px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.relationship-preview ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-gold);
+  color: #000;
+  flex: 1;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-gold-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #1a1a24;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #262633;
+}
+
+.btn-generate {
+  background: linear-gradient(135deg, var(--accent-gold), #9e7d43);
+  color: #000;
+  flex: 1;
+  font-size: 14px;
+  padding: 14px 24px;
+}
+
+.btn-generate:hover {
+  filter: brightness(1.1);
+}
+
+.duration-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.duration-btn {
+  flex: 1;
+  background-color: #08080c;
+  border: 1px solid var(--panel-border);
+  color: var(--text-secondary);
+}
+
+.duration-btn.active {
+  background-color: rgba(201, 169, 110, 0.08);
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.review-box {
+  background-color: #08080c;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.review-box p {
+  margin: 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.dino-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.empty-state h3 {
+  font-size: 18px;
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.empty-state p {
+  font-size: 13px;
+  max-width: 300px;
+  margin: 0;
+}
+
+/* Results Section styling */
+.result-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 24px;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-speed);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: #fff;
+}
+
+.tab-btn.active {
+  color: var(--accent-gold);
+  border-bottom-color: var(--accent-gold);
+}
+
+.story-meta-header {
+  background: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.story-meta-header h2 {
+  margin: 0 0 14px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.hook-block {
+  background: rgba(201, 169, 110, 0.04);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--accent-gold);
+}
+
+.hook-block strong {
+  color: var(--accent-gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hook-block p {
+  margin: 6px 0 0 0;
+  line-height: 1.5;
+}
+
+.flex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11px;
+}
+
+.flex-meta span {
+  background: var(--panel-border);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* Scenes List */
+.scenes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.scene-item-card {
+  background: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.scene-badge {
+  display: inline-block;
+  background: rgba(201, 169, 110, 0.1);
+  color: var(--accent-gold);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.scene-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.scene-details p {
+  margin: 0;
+}
+
+.emo-tag {
+  background: #2a2a35;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Tabs: Prompts & Code */
+.tab-pane-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.copy-all-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.copy-all-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.copy-prompt-box {
+  background: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.prompt-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111118;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.prompt-code, .json-code {
+  margin: 0;
+  padding: 14px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #bbb;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.music-prompt-pane {
+  background: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.music-prompt-pane h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.music-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.music-details-grid p {
+  margin: 0;
+  background: #111118;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.json-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.json-code {
+  background: #08080c;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.manual-json-input {
+  width: 100%;
+  background: #0d0d12;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  resize: none;
+  transition: border-color var(--transition-speed);
+}
+
+.manual-json-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+`;
+
+export default function SimpleStoryboardGenerator() {
+  const [currentStep, setCurrentStep] = useState(0);
+  
+  // Data loaded from static lists
+  const characters = EMBEDDED_CHARACTERS;
+  const environments = EMBEDDED_ENVIRONMENTS;
+  const [imgErrors, setImgErrors] = useState({});
+  
+  // Form State
+  const [productName, setProductName] = useState("");
+  const [productDesc, setProductDesc] = useState("");
+  const [productBenefit, setProductBenefit] = useState("");
+  const [productColor, setProductColor] = useState("");
+  const [imagePreview, setImagePreview] = useState(null);
+  
+  const [mainCharacter, setMainCharacter] = useState("luma");
+  const [supportingCharacters, setSupportingCharacters] = useState([]);
+  
+  const [conflictType, setConflictType] = useState(CONFLICT_OPTIONS[0]);
+  const [customConflict, setCustomConflict] = useState("");
+  
+  const [moralType, setMoralType] = useState(MORAL_OPTIONS[0]);
+  const [customMoral, setCustomMoral] = useState("");
+  
+  const [productStyle, setProductStyle] = useState(PRODUCT_STYLE_OPTIONS[0]);
+  const [customProductStyle, setCustomProductStyle] = useState("");
+
+  const [envMode, setEnvMode] = useState("auto"); // "auto" or "manual"
+  const [selectedEnvironment, setSelectedEnvironment] = useState("home_treehouse");
+  
+  const [duration, setDuration] = useState("60s");
+  
+  // Result States
+  const [generatedResult, setGeneratedResult] = useState(null);
+  const [activeResultTab, setActiveResultTab] = useState("storyboard");
+  const [copyStatus, setCopyStatus] = useState("");
+
+  const fileInputRef = useRef();
+
+  const handleImgError = (id) => {
+    setImgErrors(prev => ({ ...prev, [id]: true }));
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      setImagePreview(event.target.result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleCheckboxChange = (charId) => {
+    setSupportingCharacters(prev =>
+      prev.includes(charId) ? prev.filter(id => id !== charId) : [...prev, charId]
+    );
+  };
+
+  const getStoryPrompts = () => {
+    const mainCharObj = characters.find(c => c.id === mainCharacter);
+    const supportingObjs = characters.filter(c => supportingCharacters.includes(c.id));
+    
+    const conflictVal = conflictType === "Custom" ? customConflict : conflictType;
+    const moralVal = moralType === "Custom" ? customMoral : moralType;
+    const styleVal = productStyle === "Custom" ? customProductStyle : productStyle;
+
+    // Layer 1: Character Layer
+    let characterText = `### MAIN CHARACTER:\n${mainCharObj ? mainCharObj.profile : `Name: ${mainCharacter}\nPersonality: Primary character`}\n\n`;
+    if (supportingObjs.length > 0) {
+      characterText += `### SUPPORTING CHARACTERS:\n`;
+      supportingObjs.forEach(c => {
+        characterText += `${c.profile}\n---\n`;
+      });
+    }
+
+    // Layer 2: Environment Layer (Auto vs Manual)
+    let environmentText = "";
+    if (envMode === "manual") {
+      const manualEnv = environments.find(e => e.id === selectedEnvironment);
+      environmentText = `### SELECTED ENVIRONMENT (You MUST use this environment for the entire story):\nName: ${manualEnv?.name || selectedEnvironment}\n${manualEnv?.profile || ""}\n\n`;
+    } else {
+      environmentText = `### AVAILABLE ENVIRONMENTS (You MUST select the most suitable environment from this list based on the story mood, conflict, characters, and usage guidelines. Do not use external environments):\n`;
+      environments.forEach(e => {
+        environmentText += `${e.profile}\n---\n`;
+      });
+    }
+
+    // Layer 3: Relationship Layer
+    let relationshipText = `### CHARACTER RELATIONSHIPS:\n`;
+    supportingCharacters.forEach(supportId => {
+      relationshipText += `- ${getRelationshipText(mainCharacter, supportId)}\n`;
+    });
+
+    // Layer 4: Story Rules
+    const storyRulesText = `### DINO STORY LAB - STORYTELLING RULES:
+- Target audience is children aged 4-10.
+- Tone must be wholesome, educational, heartwarming, and full of wonder.
+- The product (${productName || "Product Name"}) must be a "Story Support Object" integrated naturally. No hard-selling. Parents should feel the product is useful naturally.
+- A clear conflict must be established in the first 3 seconds (Hook).
+- Must contain an emotional moment, a cooperative resolution, and a clear moral lesson.
+- Dialogues must be short, child-friendly, and maintain character personality rules.
+- Visual Style for prompts: Vibrant, premium Pixar-style cinematic 3D animation. Volumetric lighting, subsurface scattering, rich tactile textures. Exaggerated, highly expressive character designs with prominent facial features and vivid emotional depth. Characters ignore the camera. Uncropped full frame, textless, no letterboxing, 9:16 vertical.`;
+
+    // Layer 5: Output Format Layer
+    const outputFormatText = `### OUTPUT SPECIFICATION:
+You must respond with a single, raw JSON object representing the storyboard. Do not wrap in markdown code blocks. The JSON must have the following structure:
+{
+  "title": "A fun and catchy title",
+  "analyzed_product_type": "The product category/type you automatically determined from the Product Name (e.g. Kids Shoes, Educational Toy, Busy Book, etc.)",
+  "analyzed_learning_value": "The child learning values/benefits you automatically determined from the Product Name (e.g. Balance and active play, fine motor skills, shape matching, problem solving, sharing)",
+  "analyzed_story_themes": "The story themes you automatically determined from the Product Name (e.g. daily routine, active adventure, exploration, patience)",
+  "hook": "Narrator VO and visual describing the first 3-second hook conflict",
+  "selected_environment_id": "${envMode === 'manual' ? selectedEnvironment : 'the environment ID chosen dynamically by you from the available environments list'}",
+  "moral_story": "${moralVal}",
+  "cta_soft_selling": "A natural soft call to action",
+  "music_prompt": {
+    "mood": "suno mood descriptor",
+    "genre": "suno genre descriptor",
+    "instruments": "comma-separated instruments",
+    "energy_curve": "describe energy changes",
+    "description": "music prompt descriptive block"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "duration": "4s",
+      "narration": "Voiceover / Dialogue script",
+      "visual_prompt": "Midjourney/Flux prompt describing the visual scene in Pixar style, specifying the character's exact action, facial expression, the chosen environment, and natural placement of the product. Make sure character descriptors like color and glasses are consistent with their profile.",
+      "camera_angle": "Camera motion/angle details",
+      "emotion": "Character emotion in this scene"
+    }
+  ]
+}
+Generate exactly 10 scenes, with timestamps resetting to 0:00 internally or simple sequence. Ensure the visual prompts are highly detailed and consistent.`;
+
+    const systemPrompt = `You are a professional creative writer and visual prompt designer for Dino Story Lab, a preschool children's cartoon brand.
+Your job is to generate a premium storyboard of 10 scenes based on the user's variables and raw inputs.
+Follow the character profile constraints, environment profiles, relationship matrix, and brand story rules exactly.`;
+
+    const userPrompt = `Generate a storyboard for:
+PRODUCT NAME: ${productName || "Unnamed Product"}
+
+(You MUST automatically analyze the PRODUCT NAME and determine:
+1. The Product Type / Category
+2. The child Learning Values / Benefits
+3. A suitable Story Theme
+Incorporate these details seamlessly into the story. Also return these analyzed values in the corresponding JSON fields: "analyzed_product_type", "analyzed_learning_value", and "analyzed_story_themes".)
+
+MAIN CHARACTER: ${mainCharacter}
+SUPPORTING CHARACTERS: ${supportingCharacters.join(", ") || "None"}
+
+CONFLICT TYPE: ${conflictVal}
+MORAL TYPE: ${moralVal}
+PRODUCT INTEGRATION STYLE: ${styleVal}
+DURATION: ${duration}
+
+---
+Character Profiles:
+${characterText}
+
+---
+Environment Profiles:
+${environmentText}
+
+---
+Relationships:
+${relationshipText}
+
+---
+Story Rules:
+${storyRulesText}
+
+---
+Output Format:
+${outputFormatText}`;
+
+    return `System Instruction:
+${systemPrompt}
+
+User Variable Request:
+${userPrompt}`;
+  };
+
+  const handleCopyPrompt = () => {
+    const combined = getStoryPrompts();
+    navigator.clipboard.writeText(combined);
+    setCopyStatus("prompt_copied");
+    setTimeout(() => setCopyStatus(""), 2000);
+    alert("Prompt berhasil dicopy! Silakan tempel (paste) ke chat ChatGPT di sebelah kiri.");
+  };
+
+  const handleCopyText = (text, tabName) => {
+    navigator.clipboard.writeText(text);
+    setCopyStatus(tabName);
+    setTimeout(() => setCopyStatus(""), 2000);
+  };
+
+  const selectedMainCharObj = characters.find(c => c.id === mainCharacter);
+
+  const handleManualJsonSubmit = () => {
+    const text = document.getElementById("manual-json-paste-box")?.value?.trim();
+    if (!text) {
+      alert("Silakan tempel kode JSON dari ChatGPT terlebih dahulu.");
+      return;
+    }
+    try {
+      let cleanJson = text.replace(/```json|```/g, "").trim();
+      const parsed = JSON.parse(cleanJson);
+      if (!parsed.scenes || !Array.isArray(parsed.scenes)) {
+        throw new Error("JSON harus menyertakan array 'scenes'.");
+      }
+      setGeneratedResult(parsed);
+      alert("Storyboard berhasil di-render!");
+    } catch (err) {
+      alert("JSON tidak valid: " + err.message);
+    }
+  };
+
+  return (
+    <div className="dino-story-lab-app">
+      <style dangerouslySetInnerHTML={{ __html: CSS_STYLE }} />
+      <div className="container">
+        
+        {/* Header */}
+        <header className="header">
+          <div className="logo">✦ DINO STORY LAB</div>
+          <h1 className="title">Storyboard Generator</h1>
+          <p className="subtitle">Orchestrate children's product storyboards with visual & brand consistency</p>
+        </header>
+
+        {/* Main Grid */}
+        <div className="main-grid">
+          {/* Left Side: Wizard Form */}
+          <div className="form-card">
+            <div className="wizard-stepper">
+              {STEPS.map((stepLabel, idx) => (
+                <div 
+                  key={idx} 
+                  className={`step-indicator ${idx === currentStep ? "active" : ""} ${idx < currentStep ? "completed" : ""}`}
+                  onClick={() => idx <= currentStep && setCurrentStep(idx)}
+                >
+                  <div className="step-num">{idx + 1}</div>
+                  <div className="step-label">{stepLabel}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="step-content">
+              {/* Step 1: Upload Product */}
+              {currentStep === 0 && (
+                <div className="step-pane">
+                  <h3>01. Upload Product Image</h3>
+                  <div 
+                    className="upload-dropzone" 
+                    onClick={() => fileInputRef.current.click()}
+                    style={{ border: imagePreview ? "2px solid #c9a96e" : "2px dashed #333" }}
+                  >
+                    {imagePreview ? (
+                      <img src={imagePreview} alt="Preview" className="img-preview" />
+                    ) : (
+                      <div>
+                        <span className="upload-icon">📷</span>
+                        <p>Drag and drop or click to upload product image</p>
+                        <small>PNG, JPG, WEBP formats supported</small>
+                      </div>
+                    )}
+                    <input 
+                      ref={fileInputRef} 
+                      type="file" 
+                      accept="image/*" 
+                      onChange={handleImageUpload} 
+                      style={{ display: "none" }} 
+                    />
+                  </div>
+
+                  <div className="input-group">
+                    <label>Product Name</label>
+                    <input 
+                      type="text" 
+                      value={productName} 
+                      onChange={(e) => setProductName(e.target.value)} 
+                      placeholder="e.g. Montessori Soft Busy Book" 
+                    />
+                  </div>
+
+
+                  <div className="btn-row">
+                    <button 
+                      className="btn btn-primary" 
+                      disabled={!productName} 
+                      onClick={() => setCurrentStep(1)}
+                    >
+                      Next Step
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Main Character */}
+              {currentStep === 1 && (
+                <div className="step-pane">
+                  <h3>02. Select Main Character</h3>
+                  <div className="characters-grid">
+                    {characters.map((char) => (
+                      <div 
+                        key={char.id} 
+                        className={`char-card ${mainCharacter === char.id ? "selected" : ""}`}
+                        onClick={() => setMainCharacter(char.id)}
+                      >
+                        {!char.imageUrl || imgErrors[char.id] ? (
+                          <div 
+                            className="char-avatar-placeholder" 
+                            style={{ backgroundColor: char.color || "#1a1a24", color: "#fff" }}
+                          >
+                            {char.name[0]}
+                          </div>
+                        ) : (
+                          <img 
+                            src={char.imageUrl} 
+                            alt={char.name} 
+                            className="char-avatar" 
+                            onError={() => handleImgError(char.id)}
+                          />
+                        )}
+                        <h4>{char.name}</h4>
+                        <small className="char-desc-snippet">
+                          {char.profile ? char.profile.substring(0, 80) + "..." : ""}
+                        </small>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(0)}>Back</button>
+                    <button 
+                      className="btn btn-primary" 
+                      disabled={!mainCharacter} 
+                      onClick={() => setCurrentStep(2)}
+                    >
+                      Next Step
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Supporting Characters */}
+              {currentStep === 2 && (
+                <div className="step-pane">
+                  <h3>03. Select Supporting Characters</h3>
+                  <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "0 0 16px 0" }}>
+                    Choose who will interact with {selectedMainCharObj?.name || mainCharacter}
+                  </p>
+                  <div className="characters-grid">
+                    {characters
+                      .filter(c => c.id !== mainCharacter)
+                      .map((char) => (
+                        <div 
+                          key={char.id} 
+                          className={`char-card ${supportingCharacters.includes(char.id) ? "selected" : ""}`}
+                          onClick={() => handleCheckboxChange(char.id)}
+                        >
+                          {!char.imageUrl || imgErrors[char.id] ? (
+                            <div 
+                              className="char-avatar-placeholder" 
+                              style={{ backgroundColor: char.color || "#1a1a24", color: "#fff" }}
+                            >
+                              {char.name[0]}
+                            </div>
+                          ) : (
+                            <img 
+                              src={char.imageUrl} 
+                              alt={char.name} 
+                              className="char-avatar" 
+                              onError={() => handleImgError(char.id)}
+                            />
+                          )}
+                          <h4>{char.name}</h4>
+                          {supportingCharacters.includes(char.id) && <div className="badge-selected">Supporting</div>}
+                        </div>
+                      ))}
+                  </div>
+
+                  {supportingCharacters.length > 0 && (
+                    <div className="relationship-preview">
+                      <h4>Expected Relationships:</h4>
+                      <ul>
+                        {supportingCharacters.map(supportId => (
+                          <li key={supportId}>
+                            <strong>{selectedMainCharObj?.name} + {characters.find(c => c.id === supportId)?.name}:</strong>{" "}
+                            {getRelationshipText(mainCharacter, supportId)}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(1)}>Back</button>
+                    <button className="btn btn-primary" onClick={() => setCurrentStep(3)}>Next Step</button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Conflict */}
+              {currentStep === 3 && (
+                <div className="step-pane">
+                  <h3>04. Conflict Engine</h3>
+                  <div className="dropdown-panel">
+                    <label>Conflict Type</label>
+                    <select value={conflictType} onChange={(e) => setConflictType(e.target.value)}>
+                      {CONFLICT_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                    </select>
+                  </div>
+
+                  {conflictType === "Custom" && (
+                    <div className="input-group">
+                      <label>Describe Custom Conflict</label>
+                      <textarea 
+                        rows={3} 
+                        value={customConflict} 
+                        onChange={(e) => setCustomConflict(e.target.value)} 
+                        placeholder="e.g. Luma tidak sengaja menginjak bunga Bibi dan merasa bersalah..."
+                      />
+                    </div>
+                  )}
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(2)}>Back</button>
+                    <button 
+                      className="btn btn-primary" 
+                      disabled={conflictType === "Custom" && !customConflict} 
+                      onClick={() => setCurrentStep(4)}
+                    >
+                      Next Step
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 5: Moral */}
+              {currentStep === 4 && (
+                <div className="step-pane">
+                  <h3>05. Moral Engine</h3>
+                  <div className="dropdown-panel">
+                    <label>Moral Value Lesson</label>
+                    <select value={moralType} onChange={(e) => setMoralType(e.target.value)}>
+                      {MORAL_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                    </select>
+                  </div>
+
+                  {moralType === "Custom" && (
+                    <div className="input-group">
+                      <label>Describe Custom Moral Lesson</label>
+                      <textarea 
+                        rows={3} 
+                        value={customMoral} 
+                        onChange={(e) => setCustomMoral(e.target.value)} 
+                        placeholder="e.g. Saling memaafkan jika berbuat kesalahan..."
+                      />
+                    </div>
+                  )}
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(3)}>Back</button>
+                    <button 
+                      className="btn btn-primary" 
+                      disabled={moralType === "Custom" && !customMoral} 
+                      onClick={() => setCurrentStep(5)}
+                    >
+                      Next Step
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 6: Product Integration */}
+              {currentStep === 5 && (
+                <div className="step-pane">
+                  <h3>06. Product Integration Style</h3>
+                  <div className="dropdown-panel">
+                    <label>Integration Style</label>
+                    <select value={productStyle} onChange={(e) => setProductStyle(e.target.value)}>
+                      {PRODUCT_STYLE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                    </select>
+                  </div>
+
+                  {productStyle === "Custom" && (
+                    <div className="input-group">
+                      <label>Describe Custom Integration</label>
+                      <textarea 
+                        rows={3} 
+                        value={customProductStyle} 
+                        onChange={(e) => setCustomProductStyle(e.target.value)} 
+                        placeholder="e.g. Luma dan Tara bermain bersama memakai produk untuk bersenang-senang..."
+                      />
+                    </div>
+                  )}
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(4)}>Back</button>
+                    <button 
+                      className="btn btn-primary" 
+                      disabled={productStyle === "Custom" && !customProductStyle} 
+                      onClick={() => setCurrentStep(6)}
+                    >
+                      Next Step
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 7: Environment Mode */}
+              {currentStep === 6 && (
+                <div className="step-pane">
+                  <h3>07. Environment Selection Mode</h3>
+                  <div className="duration-row" style={{ marginBottom: "20px" }}>
+                    <button 
+                      className={`btn duration-btn ${envMode === "auto" ? "active" : ""}`}
+                      onClick={() => setEnvMode("auto")}
+                    >
+                      🤖 AI Auto Selection
+                    </button>
+                    <button 
+                      className={`btn duration-btn ${envMode === "manual" ? "active" : ""}`}
+                      onClick={() => setEnvMode("manual")}
+                    >
+                      ⚙️ Manual Selection
+                    </button>
+                  </div>
+
+                  {envMode === "auto" ? (
+                    <div className="review-box" style={{ background: "rgba(59, 130, 246, 0.05)", borderLeft: "3px solid var(--accent-blue)" }}>
+                      <p><strong>AI Auto-Selection:</strong> ChatGPT will intelligently choose the most appropriate environment (e.g. Home Treehouse, Playground, Forest, Rainy Day, School, or Lake) based on the story conflict, moral, and main characters.</p>
+                    </div>
+                  ) : (
+                    <div className="input-group">
+                      <label>Choose Environment</label>
+                      <select value={selectedEnvironment} onChange={(e) => setSelectedEnvironment(e.target.value)}>
+                        {environments.map(env => <option key={env.id} value={env.id}>{env.name}</option>)}
+                      </select>
+                      
+                      {selectedEnvironment && (
+                        <div className="relationship-preview" style={{ marginTop: "12px", background: "#08080c" }}>
+                          <h4>Environment Specs:</h4>
+                          <pre style={{ fontFamily: "inherit", fontSize: "12px", whiteSpace: "pre-wrap", margin: 0, color: "#aaa" }}>
+                            {environments.find(e => e.id === selectedEnvironment)?.profile}
+                          </pre>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(5)}>Back</button>
+                    <button className="btn btn-primary" onClick={() => setCurrentStep(7)}>Next Step</button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 8: Duration */}
+              {currentStep === 7 && (
+                <div className="step-pane">
+                  <h3>08. Storyboard Duration</h3>
+                  <div className="duration-row">
+                    {["30s", "45s", "60s"].map(d => (
+                      <button 
+                        key={d} 
+                        className={`btn duration-btn ${duration === d ? "active" : ""}`}
+                        onClick={() => setDuration(d)}
+                      >
+                        {d} Video
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(6)}>Back</button>
+                    <button className="btn btn-primary" onClick={() => setCurrentStep(8)}>Review Details</button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 9: Review & Generate */}
+              {currentStep === 8 && (
+                <div className="step-pane">
+                  <h3>09. Review Parameters</h3>
+                  <div className="review-box">
+                    <p><strong>Product:</strong> {productName}</p>
+                    <p><strong>Main Character:</strong> {selectedMainCharObj?.name}</p>
+                    <p><strong>Supporting:</strong> {supportingCharacters.map(id => characters.find(c => c.id === id)?.name).join(", ") || "None"}</p>
+                    <p><strong>Conflict Type:</strong> {conflictType === "Custom" ? customConflict : conflictType}</p>
+                    <p><strong>Moral Value:</strong> {moralType === "Custom" ? customMoral : moralType}</p>
+                    <p><strong>Product Role:</strong> {productStyle === "Custom" ? customProductStyle : productStyle}</p>
+                    <p><strong>Environment Mode:</strong> {envMode === "auto" ? "AI Auto Selection" : `Manual (${environments.find(e => e.id === selectedEnvironment)?.name})`}</p>
+                    <p><strong>Duration:</strong> {duration}</p>
+                  </div>
+
+                  <div className="btn-row" style={{ flexDirection: "column", gap: "10px" }}>
+                    <button 
+                      className="btn btn-generate" 
+                      onClick={handleCopyPrompt}
+                      style={{ width: "100%" }}
+                    >
+                      {copyStatus === "prompt_copied" ? "✓ Prompt Copied!" : "📋 Copy Prompt for ChatGPT"}
+                    </button>
+                  </div>
+
+                  <p style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "12px", lineHeight: "1.4" }}>
+                    <strong>Next Steps:</strong><br />
+                    1. Click the button above to copy the generated story setup prompt.<br />
+                    2. Paste it in the ChatGPT Chat interface on the left.<br />
+                    3. Once ChatGPT outputs the JSON storyboard, copy it and paste it in the right-hand column.
+                  </p>
+
+                  <div className="btn-row">
+                    <button className="btn btn-secondary" onClick={() => setCurrentStep(7)} style={{ width: "100%" }}>Back</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Side: Results Display */}
+          <div className="result-card">
+            <div className="result-tabs" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ display: "flex", gap: "4px" }}>
+                <button 
+                  className={`tab-btn ${activeResultTab === "storyboard" ? "active" : ""}`}
+                  onClick={() => setActiveResultTab("storyboard")}
+                >
+                  🎬 Storyboard
+                </button>
+                <button 
+                  className={`tab-btn ${activeResultTab === "images" ? "active" : ""}`}
+                  onClick={() => setActiveResultTab("images")}
+                >
+                  🖼️ Image Prompts
+                </button>
+                <button 
+                  className={`tab-btn ${activeResultTab === "music" ? "active" : ""}`}
+                  onClick={() => setActiveResultTab("music")}
+                >
+                  🎵 Music Prompt
+                </button>
+                <button 
+                  className={`tab-btn ${activeResultTab === "json" ? "active" : ""}`}
+                  onClick={() => setActiveResultTab("json")}
+                >
+                  ⚙️ JSON Export
+                </button>
+              </div>
+              
+              {generatedResult && (
+                <button 
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    if (window.confirm("Apakah Anda yakin ingin mereset storyboard saat ini?")) {
+                      setGeneratedResult(null);
+                    }
+                  }}
+                  style={{ fontSize: "11px", padding: "4px 8px", background: "transparent", border: "1px solid var(--panel-border)", color: "var(--danger-color)" }}
+                >
+                  🔄 Reset JSON
+                </button>
+              )}
+            </div>
+
+            <div className="result-pane">
+              {!generatedResult && (
+                <div className="empty-state">
+                  <span className="dino-icon">🦖</span>
+                  <h3>No Storyboard Generated Yet</h3>
+                  <p style={{ marginBottom: "24px" }}>Fill out the parameters on the left and copy the prompt to ChatGPT!</p>
+                  
+                  <div style={{
+                    border: "1px dashed var(--panel-border)",
+                    borderRadius: "12px",
+                    padding: "20px",
+                    width: "100%",
+                    maxWidth: "400px",
+                    background: "#08080c",
+                    textAlign: "left"
+                  }}>
+                    <h4 style={{ margin: "0 0 8px 0", fontSize: "11px", color: "var(--accent-gold)", textTransform: "uppercase", letterSpacing: "1px" }}>
+                      Paste ChatGPT Storyboard JSON
+                    </h4>
+                    <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "0 0 12px 0", lineHeight: "1.4" }}>
+                      Paste the raw JSON response returned by ChatGPT below to visualize your storyboard:
+                    </p>
+                    <textarea
+                      id="manual-json-paste-box"
+                      rows={5}
+                      placeholder='{ "title": "...", "hook": "...", "scenes": [...] }'
+                      className="manual-json-input"
+                    />
+                    <button
+                      className="btn btn-primary btn-sm"
+                      style={{ marginTop: "12px", width: "100%" }}
+                      onClick={handleManualJsonSubmit}
+                    >
+                      Render Storyboard JSON
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {generatedResult && (
+                <div className="content-area">
+                  {/* STORYBOARD TAB */}
+                  {activeResultTab === "storyboard" && (
+                    <div>
+                      <div className="story-meta-header">
+                        <h2>{generatedResult.title}</h2>
+                        <div className="hook-block">
+                          <strong>🎬 3-Second Hook Conflict:</strong>
+                          <p>{generatedResult.hook}</p>
+                        </div>
+                        <div className="flex-meta" style={{ marginBottom: "14px" }}>
+                          <span><strong>Moral Lesson:</strong> {generatedResult.moral_story}</span>
+                          <span><strong>CTA:</strong> {generatedResult.cta_soft_selling}</span>
+                          <span><strong>Environment:</strong> {environments.find(e => e.id === generatedResult.selected_environment_id)?.name || generatedResult.selected_environment_id}</span>
+                        </div>
+                        {(generatedResult.analyzed_product_type || generatedResult.analyzed_learning_value || generatedResult.analyzed_story_themes) && (
+                          <div style={{
+                            marginTop: "12px",
+                            paddingTop: "12px",
+                            borderTop: "1px solid var(--panel-border)",
+                            fontSize: "12px",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "6px",
+                            color: "var(--text-secondary)"
+                          }}>
+                            {generatedResult.analyzed_product_type && (
+                              <div><strong>Product Category:</strong> <span style={{ color: "var(--text-primary)" }}>{generatedResult.analyzed_product_type}</span></div>
+                            )}
+                            {generatedResult.analyzed_learning_value && (
+                              <div><strong>Learning Benefits:</strong> <span style={{ color: "var(--text-primary)" }}>{generatedResult.analyzed_learning_value}</span></div>
+                            )}
+                            {generatedResult.analyzed_story_themes && (
+                              <div><strong>Story Themes:</strong> <span style={{ color: "var(--text-primary)" }}>{generatedResult.analyzed_story_themes}</span></div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="scenes-list">
+                        {generatedResult.scenes?.map((scene, i) => (
+                          <div key={i} className="scene-item-card">
+                            <div className="scene-badge">Scene {scene.scene_number || i + 1} ({scene.duration || "4s"})</div>
+                            <div className="scene-details">
+                              <p><strong>Narration / VO:</strong> "{scene.narration}"</p>
+                              <p><strong>Camera Angle:</strong> <em>{scene.camera_angle}</em></p>
+                              <p><strong>Emotion:</strong> <span className="emo-tag">{scene.emotion}</span></p>
+                              <p><strong>Visual Prompt:</strong> {scene.visual_prompt}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* IMAGE PROMPTS TAB */}
+                  {activeResultTab === "images" && (
+                    <div className="tab-pane-list">
+                      <div className="copy-all-header">
+                        <h3>Flux / Midjourney Prompts (Pixar Style)</h3>
+                        <button 
+                          className="btn btn-sm btn-primary"
+                          onClick={() => {
+                            const allPrompts = generatedResult.scenes?.map(s => `Scene ${s.scene_number}: ${s.visual_prompt}`).join("\n\n");
+                            handleCopyText(allPrompts, "images_all");
+                          }}
+                        >
+                          {copyStatus === "images_all" ? "✓ Copied All" : "Copy All Prompts"}
+                        </button>
+                      </div>
+                      {generatedResult.scenes?.map((scene, i) => (
+                        <div key={i} className="copy-prompt-box">
+                          <div className="prompt-box-header">
+                            <span>Scene {scene.scene_number || i + 1} Prompt</span>
+                            <button 
+                              className="btn btn-sm btn-secondary"
+                              onClick={() => handleCopyText(scene.visual_prompt, `img_${i}`)}
+                            >
+                              {copyStatus === `img_${i}` ? "✓ Copied" : "Copy"}
+                            </button>
+                          </div>
+                          <pre className="prompt-code">{scene.visual_prompt}</pre>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* MUSIC PROMPT TAB */}
+                  {activeResultTab === "music" && generatedResult.music_prompt && (
+                    <div className="music-prompt-pane">
+                      <h3>Suno / FlowMusic Prompt Spec</h3>
+                      <div className="music-details-grid">
+                        <p><strong>Mood:</strong> {generatedResult.music_prompt.mood}</p>
+                        <p><strong>Genre:</strong> {generatedResult.music_prompt.genre}</p>
+                        <p><strong>Instruments:</strong> {generatedResult.music_prompt.instruments}</p>
+                        <p><strong>Energy Curve:</strong> {generatedResult.music_prompt.energy_curve}</p>
+                      </div>
+                      <div className="copy-prompt-box" style={{ marginTop: "16px" }}>
+                        <div className="prompt-box-header">
+                          <span>Background Music Description</span>
+                          <button 
+                            className="btn btn-sm btn-primary"
+                            onClick={() => handleCopyText(generatedResult.music_prompt.description || `${generatedResult.music_prompt.mood}, ${generatedResult.music_prompt.genre}, soft ${generatedResult.music_prompt.instruments}, ${generatedResult.music_prompt.energy_curve}`, "music_desc")}
+                          >
+                            {copyStatus === "music_desc" ? "✓ Copied" : "Copy Prompt"}
+                          </button>
+                        </div>
+                        <pre className="prompt-code">{generatedResult.music_prompt.description}</pre>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* JSON EXPORT TAB */}
+                  {activeResultTab === "json" && (
+                    <div className="json-pane">
+                      <div className="copy-all-header">
+                        <h3>Raw Storyboard JSON Export</h3>
+                        <button 
+                          className="btn btn-sm btn-primary"
+                          onClick={() => handleCopyText(JSON.stringify(generatedResult, null, 2), "json_raw")}
+                        >
+                          {copyStatus === "json_raw" ? "✓ Copied JSON" : "Copy JSON"}
+                        </button>
+                      </div>
+                      <pre className="json-code">{JSON.stringify(generatedResult, null, 2)}</pre>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
