@@ -97,7 +97,7 @@ SIZE LOCK:
 - Eye level approximately at Rexo’s knee height
 - Must always maintain toddler proportions`,
     color: "#22c55e",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/luma/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/luma/image.png"
   },
   {
     id: "tara",
@@ -118,7 +118,7 @@ SIZE LOCK:
 - Eye level significantly above all small dinos
 - Must always visually feel like guardian/mother figure`,
     color: "#16a34a",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/tara/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/tara/image.png"
   },
   {
     id: "tobi",
@@ -181,7 +181,7 @@ Animation Style:
 - squash-and-stretch feeling
 - funny body wobble`,
     color: "#f97316",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/tobi/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/tobi/image.png"
   },
   {
     id: "miko",
@@ -244,7 +244,7 @@ Animation Style:
 - observant curious energy
 - smart child personality`,
     color: "#06b6d4",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/miko/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/miko/image.png"
   },
   {
     id: "bibi",
@@ -313,7 +313,7 @@ Animation Style:
 - dance character
 - expressive poses`,
     color: "#a855f7",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/bibi/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/bibi/image.png"
   },
   {
     id: "zippy",
@@ -329,7 +329,7 @@ SIZE LOCK:
 - Shorter than Neo and Tara
 - Eye level approximately at Neo’s shoulder height`,
     color: "#eab308",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/zippy/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/zippy/image.png"
   },
   {
     id: "rexo",
@@ -345,7 +345,7 @@ SIZE LOCK:
 - Massive feet and tail for stable silhouette
 - Eye level above all main cast`,
     color: "#ef4444",
-    imageUrl: "http://127.0.0.1:4000/assets/characters/rexo/image.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/characters/rexo/image.png"
   }
 ];
 
@@ -373,7 +373,7 @@ Avoid:
 - danger
 - competition
 - high tension`,
-    imageUrl: "http://127.0.0.1:4000/assets/environment/home_treehouse.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/home_treehouse.png"
   },
   {
     id: "playground",
@@ -397,7 +397,7 @@ Avoid:
 - sleeping
 - sad emotions
 - high danger`,
-    imageUrl: "http://127.0.0.1:4000/assets/environment/playground.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/playground.png"
   },
   {
     id: "forest",
@@ -420,7 +420,7 @@ Avoid:
 - indoor activities
 - sleep routines
 - scary monsters`,
-    imageUrl: "http://127.0.0.1:4000/assets/environment/forest.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/forest.png"
   },
   {
     id: "school",
@@ -443,7 +443,7 @@ Avoid:
 - family intimacy
 - high physical danger
 - bedtime routine`,
-    imageUrl: "http://127.0.0.1:4000/assets/environment/school.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/school.png"
   },
   {
     id: "lake",
@@ -466,7 +466,7 @@ Avoid:
 - running fast
 - classroom teaching
 - heavy conflict`,
-    imageUrl: "http://127.0.0.1:4000/assets/environment/lake.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/lake.png"
   },
   {
     id: "rainy_day",
@@ -489,7 +489,7 @@ Avoid:
 - sunny activities
 - picnics
 - high tension`,
-    imageUrl: "http://127.0.0.1:4000/assets/environment/rainy_day.png"
+    imageUrl: "https://raw.githubusercontent.com/shinigami2805-droid/dino-story-assets/master/assets/environment/rainy_day.png"
   }
 ];
 
